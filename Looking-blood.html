@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation</title>
+  <link rel="stylesheet" href="organ.css">
+  <style>
+     body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+    .blood-section {
+      display: flex;
+      align-items: center;
+      background: #f3f3f3;
+      padding: 0;
+    }
+    .blood-info {
+      width: 40%;
+      background: #fff;
+      padding: 40px 0 40px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 300px;
+      position: relative;
+      z-index: 1;
+    }
+    .blood-info h2 {
+      margin: 0 0 20px 0;
+      color: #c20023;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .blood-info button {
+      margin-top: 10px;
+      background: #c20023;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .blood-info button:hover {
+      background: #90001a;
+    }
+    .blood-visual {
+      width: 80%;
+      background: url('https://as1.ftcdn.net/v2/jpg/01/45/21/80/1000_F_145218081_wGaXs50SxuUdrrwAbH7B7OrmzjRS2R2p.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 400px;
+      position: relative;
+    }
+    .blood-svg {
+      position: absolute;
+      left: 35%;
+      top: 50px;
+    }
+    .blood-description {
+      background: #ffe5e5;
+      color: #c20023;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: bold;
+      padding: 28px 22px 28px 22px;
+      letter-spacing: 0.01em;
+    }
+    /* Popup overlay styles */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.45);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background: #fff;
+      border-radius: 8px;
+      padding: 30px 28px 20px 28px;
+      max-width: 400px;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.15);
+      color: #222;
+      text-align: left;
+      position: relative;
+    }
+    .popup-content h3 {
+      color: #c20023;
+      margin-top: 0;
+    }
+    .close-btn {
+      background: #c20023;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      padding: 7px 18px;
+      font-size: 1rem;
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      cursor: pointer;
+    }
+    .popup-list {
+      margin: 0 0 0 18px;
+      padding: 0;
+      list-style: disc;
+      font-size: 1.02rem;
+    }
+    .blood-cards-section {
+      display: flex;
+      background: #ffeaea;
+      padding: 0 0 0 0;
+      min-height: 320px;
+      align-items: stretch;
+    }
+    .blood-cards-image {
+      width: 50%;
+      background: url('https://image.freepik.com/free-photo/doctor-taking-blood_23-2147646046.jpg') center/cover no-repeat;
+      /* Replace URL above with local path if needed */
+      min-height: 150px;
+    }
+    .blood-cards-info-grid {
+      width: 60%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 18px;
+      padding: 42px 42px 32px 42px;
+      box-sizing: border-box;
+      align-items: start;
+    }
+    .blood-card {
+      background: #fff;
+      border-radius: 7px;
+      box-shadow: 0 2px 10px rgba(180,40,40,0.07);
+      padding: 22px 18px 16px 18px;
+      color: #232323;
+      min-height: 150px;
+
+    }
+    .blood-card strong {
+      color: #c20023;
+      font-size: 1.11rem;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .blood-card {
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 900px) {
+      .blood-cards-section {
+        flex-direction: column;
+      }
+      .blood-cards-image, .blood-cards-info-grid {
+        width: 100%;
+      }
+      .blood-cards-info-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+    .info-section {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border: 1px solid #eee;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      background: #fff;
+    }
+    .info-img {
+      width: 50%;
+      min-width: 300px;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content:right;
+      border-right: 0px solid #fff;
+      box-sizing: border-box;
+      padding: 24px;
+    }
+    
+    .info-content {
+      width: 1200px;
+      padding: 40px 28px 36px 32px;
+      background: #d32f2f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: left;
+      box-sizing: border-box;
+    }
+    .info-content h2 {
+      margin-top: 0;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .info-content p {
+      margin: 0px 0;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+    .info-content strong {
+      color: #ffd700;
+    }
+    .type-section {
+      width: 100%;
+      background: #fdeaea;
+      padding: 32px 0 28px 0;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .type-section h3 {
+      margin: 0 0 16px 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #222;
+    }
+    .type-section p {
+      margin: 0 0 12px 0;
+      font-size: 1.07rem;
+      line-height: 1.7;
+      color: #222;
+      font-family: inherit;
+    }
+    .type-section .subtitle {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+    .type-section strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header class="header-section">
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <!-- Example logo SVG (replace as needed) -->
+        <img src="Screenshot (108).png" alt="Logo" class="logo-image">
+      </div>
+      <ul class="navbar-links">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="Aboutus.html">About Us</a></li>
+        <li><a href="Looking-blood.html">Looking For Blood</a></li>
+        <li><a href="Looking-blood.html">Organ Donation</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+      </ul>
+      <div class="navbar-actions">
+  <input type="text" placeholder="Search" class="search-input">
+  <a href="Donor.html" class="signup-icon" title="Sign Up">
+    <img src="header-avatar_1.png" alt="Sign In" class="signin-image">
+  </a>
+</div>
+  </nav>
+  </header>
+
+<div class="blood-section">
+    <div class="blood-info">
+      <h2>ALL<br>ABOUT<br>BLOOD</h2>
+      <button id="eligibilityBtn">Am I Eligible?</button>
+    </div>
+    <div class="blood-visual">
+      
+    </div>
+  </div>
+  <div class="blood-description">
+    The Need For Blood Is Constant, And Because There's No Substitute For Blood, <br>
+    New Zealand Relies On The Generosity Of Everyday Heroes Like You To Make Sure<br>
+    There's Enough Available For Those Who Need It.
+  </div>
+  <!-- Popup for Eligibility -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-content">
+      <button class="close-btn" id="closePopup">Close</button>
+      <h3>Who is eligible to donate blood?</h3>
+      <ul class="popup-list">
+        <li>At least 16 years old (with consent if under 18)</li>
+        <li>Weigh at least 50 kg (110 lbs)</li>
+        <li>In good general health</li>
+        <li>No recent illness, infection or major surgery</li>
+        <li>No recent tattoos/piercings within 3 months</li>
+        <li>No history of hepatitis, HIV, or certain chronic conditions</li>
+        <li>No recent travel to malaria-risk areas (last 12 months)</li>
+        <li>Not pregnant or recently given birth</li>
+      </ul>
+      <small>
+        *Other criteria apply. A health professional makes the final determination.
+      </small>
+    </div>
+  </div>
+  <div class="blood-cards-section">
+    <div class="blood-cards-image">
+      <!-- If using local file, use: style="background: url('1000040724.jpg') center/cover no-repeat;" -->
+    </div>
+    <div class="blood-cards-info-grid">
+      <div class="blood-card">
+        <strong>Red Blood Cells</strong><br>
+        Red Blood Cells Carry Oxygen Through The Body.<br>
+        Red Blood Cells Must Be Transfused Within 35 Days.
+      </div>
+      <div class="blood-card">
+        <strong>White Blood Cells</strong><br>
+        White Blood Cells Help Defend The Body From Disease And Foreign Matter.<br>
+        White Blood Cells Last 24 Hours.
+      </div>
+      <div class="blood-card">
+        <strong>Platelets</strong><br>
+        Platelets Have Unique Blood Clotting Properties.<br>
+        Platelets Must Be Transfused Within 7 Days.
+      </div>
+      <div class="blood-card">
+        <strong>Plasma</strong><br>
+        Plasma Makes Up Over Half The Volume Of Blood And Is Packed Full Of Proteins And Antibodies.<br>
+        Plasma Can Be Frozen For Up To 2 Years Or Made Into 11 Lifesaving Products.
+      </div>
+    </div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-img">
+      <img src="Giver-Receiver-Chart__ScaleMaxWidthWzcwMF0-removebg-preview.png" alt="Blood Type Compatibility Chart">
+    </div>
+    <div class="info-content">
+      <h2>Why Your Blood Group Is Important</h2>
+      <p><strong>Did You Know</strong> We Have Two Main Blood Group Systems Which Help Decide Who Gets Your Blood? The ABO System And The Rh(D) Type.</p>
+      <p>The Combination Of These Two Systems Give Us The Eight Commonly-Known Blood Types: A+, A-, B+, B-, O+, O-, AB+, AB-.</p>
+      <p>Knowing The Right Blood Type To Give A Patient Can Prevent Complications Following A Blood Transfusion For Doctors And Surgeons.</p>
+      <p>Do You Know What Blood Type You Are? Check Out The Givers/Receivers Chart To See Who You're Compatible With.</p>
+    </div>
+  </section>
+
+ <div class="type-section">
+    <h3>What's my type?</h3>
+    <p>
+      Your blood type is inherited from your biological parents, similar to how your hair and eye colour are determined. It all comes down to genetics!
+    </p>
+    <p class="subtitle">ABO Blood Group System</p>
+    <p>
+      A and B genes, within the ABO system, are co-dominant, meaning that they will be expressed wherever the gene is present. However, the O gene will only be expressed in the absence of an A or B gene.
+    </p>
+    <p class="subtitle">Rh(D) Blood Group System</p>
+    <p>
+      The Rh(D) gene is also dominant and will be expressed if inherited from either parent. If you do not carry the Rh(D) gene you will be Rh(D) negative.
+    </p>
+  </div>
+
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Looking for Blood</a></li>
+        <li><a href="#">Blood Availability</a></li>
+        <li><a href="#">Blood Bank Directory</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Want to Donate Blood</a></li>
+        <li><a href="#">Blood Donation Camps</a></li>
+        <li><a href="#">Donor Login</a></li>
+        <li><a href="#">About Blood Donation</a></li>
+        <li><a href="#">Register VBD Camp</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Other Links</h4>
+      <ul>
+        <li><a href="#">Blood Bank Login</a></li>
+        <li><a href="#">Add your Blood Bank</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact-info">
+      <h4>Contact Info</h4>
+      <ul>
+        <li><span class="icon">&#128205;</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</li>
+        <li><span class="icon">&#128222;</span> +91-869-011-0011</li>
+        <li><span class="icon">&#9993;</span> bookingorgans@gmail.com</li>
+      </ul>
+      <div class="footer-social">
+        <span class="icon">&#128247;</span>
+        <span class="icon">&#127968;</span>
+        <span class="icon">&#128241;</span>
+        <span class="icon">&#128100;</span>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <div class="footer-bottom">
+    <p>© 2008–2025 Organs booking service. All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+    // Show popup
+    document.getElementById('eligibilityBtn').onclick = function() {
+      document.getElementById('popupOverlay').style.display = "flex";
+    };
+    // Close popup
+    document.getElementById('closePopup').onclick = function() {
+      document.getElementById('popupOverlay').style.display = "none";
+    };
+    // Close popup when clicking outside content
+    document.getElementById('popupOverlay').onclick = function(e) {
+      if (e.target === this) {
+        document.getElementById('popupOverlay').style.display = "none";
+      }
+    };
+  </script>
+
+
+</body>
+</html>

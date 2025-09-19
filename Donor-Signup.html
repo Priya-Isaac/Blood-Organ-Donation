@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation </title>
+  <link rel="stylesheet" href="organ.css">
+  <style>
+    .donor-signup-card {
+  max-width: 800px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 18px #e2e2e2;
+  padding: 0 36px 36px 36px;
+  font-family: Arial, sans-serif;
+}
+
+.donor-signup-header {
+  background: #9e0404;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: right;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 20px 30px 14px 0;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.donor-signup-form {
+  margin-top: 0;
+}
+
+.donor-signup-grid {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.donor-signup-column {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.donor-signup-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6c2525;
+  margin-bottom: 5px;
+}
+
+.donor-signup-input {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid #d8d8d8;
+  background: #fafafa;
+  margin-bottom: 2px;
+}
+
+.donor-signup-input:focus {
+  border-color: #af2046;
+  outline: none;
+}
+
+.donor-signup-captcha-section {
+  margin: 22px auto 18px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.donor-signup-captcha-value {
+  font-family: 'Courier New', monospace;
+  color: #af2046;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+  user-select: none;
+}
+
+.donor-signup-captcha-input {
+  width: 220px;
+  padding: 8px;
+  border: 1px solid #cbcbcb;
+  border-radius: 3px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  background: #fcfcfc;
+}
+
+.donor-signup-btn {
+  display: block;
+  width: 120px;
+  margin: 18px auto 0 auto;
+  background: #af2046;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 0;
+  font-size: 1.09rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px #e4e4e4;
+  transition: background 0.2s;
+}
+
+.donor-signup-btn:hover {
+  background: #8c1734;
+}
+  </style>
+</head>
+<body>
+  <header class="header-section">
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <!-- Example logo SVG (replace as needed) -->
+        <img src="Screenshot (108).png" alt="Logo" class="logo-image">
+      </div>
+      <ul class="navbar-links">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="Aboutus.html">About Us</a></li>
+        <li><a href="Looking-blood.html">Looking For Blood</a></li>
+        <li><a href="Looking-blood.html">Organ Donation</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+      </ul>
+      <div class="navbar-actions">
+  <input type="text" placeholder="Search" class="search-input">
+  <a href="Donor.html" class="signup-icon" title="Sign Up">
+    <img src="header-avatar_1.png" alt="Sign In" class="signin-image">
+  </a>
+</div>
+  </nav>
+  </header>
+<div class="donor-signup-card">
+  <div class="donor-signup-header">Donor Signup</div>
+  <form class="donor-signup-form">
+    <div class="donor-signup-grid">
+      <div class="donor-signup-column">
+        <label class="donor-signup-label" for="signup-name">Name*</label>
+        <input class="donor-signup-input" type="text" id="signup-name" placeholder="Name*">
+
+        <label class="donor-signup-label" for="signup-gender">Gender*</label>
+        <input class="donor-signup-input" type="text" id="signup-gender" placeholder="Gender*">
+
+        <label class="donor-signup-label" for="signup-mobile">Mobile*</label>
+        <input class="donor-signup-input" type="text" id="signup-mobile" placeholder="Mobile*">
+
+        <label class="donor-signup-label" for="signup-state">State</label>
+        <input class="donor-signup-input" type="text" id="signup-state" placeholder="State">
+
+        <label class="donor-signup-label" for="signup-address">Address*</label>
+        <input class="donor-signup-input" type="text" id="signup-address" placeholder="Address*">
+      </div>
+      <div class="donor-signup-column">
+        <label class="donor-signup-label" for="signup-age">Age*</label>
+        <input class="donor-signup-input" type="text" id="signup-age" placeholder="Age*">
+
+        <label class="donor-signup-label" for="signup-father">Father Name*</label>
+        <input class="donor-signup-input" type="text" id="signup-father" placeholder="Father Name*">
+
+        <label class="donor-signup-label" for="signup-email">Email</label>
+        <input class="donor-signup-input" type="email" id="signup-email" placeholder="Email">
+
+        <label class="donor-signup-label" for="signup-district">District*</label>
+        <input class="donor-signup-input" type="text" id="signup-district" placeholder="District*">
+
+        <label class="donor-signup-label" for="signup-pincode">Pin-Code*</label>
+        <input class="donor-signup-input" type="text" id="signup-pincode" placeholder="Pin-Code*">
+      </div>
+    </div>
+    <div class="donor-signup-captcha-section">
+  <div id="captcha-value" class="donor-signup-captcha-value"></div>
+  <button type="button" id="refresh-captcha" class="donor-signup-captcha-refresh">Refresh</button>
+  <input class="donor-signup-captcha-input" type="text" placeholder="Enter captcha">
+</div>
+    <button class="donor-signup-btn" type="submit">Sign Up</button>
+  </form>
+</div>
+
+  <script>
+   function generateCaptcha() {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let captcha = '';
+  for (let i = 0; i < 7; i++) {
+    captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  document.getElementById('captcha-value').textContent = captcha;
+}
+
+// Refresh captcha when page loads and when button is clicked
+document.addEventListener("DOMContentLoaded", generateCaptcha);
+document.getElementById("refresh-captcha").addEventListener("click", generateCaptcha); 
+  </script>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Looking for Blood</a></li>
+        <li><a href="#">Blood Availability</a></li>
+        <li><a href="#">Blood Bank Directory</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Want to Donate Blood</a></li>
+        <li><a href="#">Blood Donation Camps</a></li>
+        <li><a href="#">Donor Login</a></li>
+        <li><a href="#">About Blood Donation</a></li>
+        <li><a href="#">Register VBD Camp</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Other Links</h4>
+      <ul>
+        <li><a href="#">Blood Bank Login</a></li>
+        <li><a href="#">Add your Blood Bank</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact-info">
+      <h4>Contact Info</h4>
+      <ul>
+        <li><span class="icon">&#128205;</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</li>
+        <li><span class="icon">&#128222;</span> +91-869-011-0011</li>
+        <li><span class="icon">&#9993;</span> bookingorgans@gmail.com</li>
+      </ul>
+      <div class="footer-social">
+        <span class="icon">&#128247;</span>
+        <span class="icon">&#127968;</span>
+        <span class="icon">&#128241;</span>
+        <span class="icon">&#128100;</span>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <div class="footer-bottom">
+    <p>© 2008–2025 Organs booking service. All Rights Reserved</p>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

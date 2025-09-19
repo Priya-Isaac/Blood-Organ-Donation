@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation Header</title>
+  <link rel="stylesheet" href="organ.css">
+  <style>
+    .donor-profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 45px;
+  font-family: Arial, sans-serif;
+}
+
+.donor-profile-form-panel {
+  flex: 1;
+  max-width: 420px;
+  margin-right: 32px;
+  background: #fff;
+  padding: 32px 32px 24px 32px;
+  border-radius: 8px;
+}
+
+.donor-profile-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.donor-profile-subtitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.donor-profile-desc {
+  font-size: 1.2rem;
+  width: 1200px;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.donor-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.donor-profile-label {
+  font-size: 1rem;
+  color: #232323;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.donor-profile-input {
+  padding: 8px;
+  border: none;
+  border-bottom: 2px solid #3a3a3a;
+  background: #fff;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.donor-profile-input:focus {
+  border-color: #d32f2f;
+}
+
+.donor-profile-btn {
+  background-color: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.07rem;
+  font-weight: 600;
+  padding: 10px 0;
+  cursor: pointer;
+  box-shadow: 0 1px 2px #aaa;
+  margin-bottom: 18px;
+  transition: background 0.2s;
+}
+
+.donor-profile-btn:hover {
+  background-color: #b71c1c;
+}
+
+.donor-profile-create-btn {
+  background-color: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.07rem;
+  font-weight: 600;
+  padding: 13px 0;
+  margin-top: 12px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px #aaa;
+  transition: background 0.2s;
+}
+
+.donor-profile-create-btn:hover {
+  background-color: #b71c1c;
+}
+
+.donor-profile-image-panel {
+  flex: 0.8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin-left: 32px;
+}
+
+.donor-profile-image-label {
+  margin-bottom: 10px;
+  margin-top: 250px;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #b71c1c;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.donor-profile-heart-image {
+  width: 260px;
+  height: auto;
+  border: none;
+  border-radius: 10px;
+  object-fit: contain;
+  box-shadow: 1px 1px 10px #ddd;
+}
+  </style>
+</head>
+<body>
+  <header class="header-section">
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <!-- Example logo SVG (replace as needed) -->
+        <img src="Screenshot (108).png" alt="Logo" class="logo-image">
+      </div>
+      <ul class="navbar-links">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="Aboutus.html">About Us</a></li>
+        <li><a href="Looking-blood.html">Looking For Blood</a></li>
+        <li><a href="Looking-blood.html">Organ Donation</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+      </ul>
+      <div class="navbar-actions">
+  <input type="text" placeholder="Search" class="search-input">
+  <a href="Donor.html" class="signup-icon" title="Sign Up">
+    <img src="header-avatar_1.png" alt="Sign In" class="signin-image">
+  </a>
+</div>
+  </nav>
+  </header>
+
+<div class="donor-profile-container">
+  <div class="donor-profile-form-panel">
+    <h2 class="donor-profile-title">Donor Profile</h2>
+    <h3 class="donor-profile-subtitle">Please Enter Your Details</h3>
+    <p class="donor-profile-desc">
+      The Email And Password Used To Create A Donor Profile For This App Will Also Automatically Become Your Website Appointment Login
+    </p>
+    <form class="donor-profile-form">
+      <label class="donor-profile-label" for="profile-email">Email</label>
+      <input class="donor-profile-input" type="email" id="profile-email" placeholder="Email">
+      <button class="donor-profile-btn" type="button">Send Verification Code</button>
+
+      <label class="donor-profile-label" for="profile-password">New Password</label>
+      <input class="donor-profile-input" type="password" id="profile-password" placeholder="New Password">
+
+      <label class="donor-profile-label" for="profile-confirm-password">Confirm New Password</label>
+      <input class="donor-profile-input" type="password" id="profile-confirm-password" placeholder="Confirm New Password">
+
+      <label class="donor-profile-label" for="profile-first-name">First Name</label>
+      <input class="donor-profile-input" type="text" id="profile-first-name" placeholder="First Name">
+
+      <label class="donor-profile-label" for="profile-last-name">Last Name</label>
+      <input class="donor-profile-input" type="text" id="profile-last-name" placeholder="Last Name">
+
+      <label class="donor-profile-label" for="profile-dob">Date Of Birth (Dd/Mm/yyyy)</label>
+      <input class="donor-profile-input" type="text" id="profile-dob" placeholder="Date Of Birth (Dd/Mm/yyyy)">
+      <button class="donor-profile-create-btn" type="submit">Create Profile</button>
+    </form>
+  </div>
+  <div class="donor-profile-image-panel">
+    <div class="donor-profile-image-label">YOUR BLOOD SAVES LIVES</div>
+    <img class="donor-profile-heart-image" src="heart img.jpg" alt="Heart Blood Donor">
+  </div>
+</div>
+  
+
+
+
+
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Looking for Blood</a></li>
+        <li><a href="#">Blood Availability</a></li>
+        <li><a href="#">Blood Bank Directory</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Want to Donate Blood</a></li>
+        <li><a href="#">Blood Donation Camps</a></li>
+        <li><a href="#">Donor Login</a></li>
+        <li><a href="#">About Blood Donation</a></li>
+        <li><a href="#">Register VBD Camp</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Other Links</h4>
+      <ul>
+        <li><a href="#">Blood Bank Login</a></li>
+        <li><a href="#">Add your Blood Bank</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact-info">
+      <h4>Contact Info</h4>
+      <ul>
+        <li><span class="icon">&#128205;</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</li>
+        <li><span class="icon">&#128222;</span> +91-869-011-0011</li>
+        <li><span class="icon">&#9993;</span> bookingorgans@gmail.com</li>
+      </ul>
+      <div class="footer-social">
+        <span class="icon">&#128247;</span>
+        <span class="icon">&#127968;</span>
+        <span class="icon">&#128241;</span>
+        <span class="icon">&#128100;</span>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <div class="footer-bottom">
+    <p>© 2008–2025 Organs booking service. All Rights Reserved</p>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation Header</title>
+  <link rel="stylesheet" href="organ.css">
+  <style>
+    .donor-card-section {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 2px 2px 8px #bbb;
+  padding: 32px 24px;
+  width: 520px;
+  height: 320px;
+  margin: 65px auto;
+}
+
+.donor-left-panel {
+  background: #ececec;
+  border-radius: 4px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 55%;
+}
+
+.donor-label {
+  margin-bottom: 8px;
+  color: #3a3a3a;
+  font-size: 1rem;
+  font-weight: 500;
+  display: block;
+}
+
+.donor-input {
+  padding: 8px 12px;
+  border: 1px solid #c3c3c3;
+  border-radius: 3px;
+  font-size: 1rem;
+  outline: none;
+  width: 65%;
+}
+
+.donor-otp-btn {
+  margin-top: 8px;
+  background-color: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  box-shadow: 0 1px 2px #aaa;
+}
+
+.donor-otp-btn:hover {
+  background-color: #b71c1c;
+}
+
+.donor-right-panel {
+  margin-left: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 45%;
+}
+
+.donor-side-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #111;
+}
+
+.donor-feature-list {
+  padding-left: 0;
+  margin: 0 0 16px 0;
+  list-style: none;
+}
+
+.donor-feature-list li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #333;
+  position: relative;
+  padding-left: 20px;
+}
+.donor-feature-list li:before {
+  content: "✔";
+  color: #388e3c;
+  position: absolute;
+  left: 0;
+}
+
+.donor-register-btn {
+  background-color: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 8px 32px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px #aaa;
+  transition: background 0.3s;
+}
+
+.donor-register-btn:hover {
+  background-color: #b71c1c;
+}
+  </style>
+</head>
+<body>
+  <header class="header-section">
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <!-- Example logo SVG (replace as needed) -->
+        <img src="Screenshot (108).png" alt="Logo" class="logo-image">
+      </div>
+      <ul class="navbar-links">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="Aboutus.html">About Us</a></li>
+        <li><a href="Looking-blood.html">Looking For Blood</a></li>
+        <li><a href="Looking-blood.html">Organ Donation</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+      </ul>
+      <div class="navbar-actions">
+  <input type="text" placeholder="Search" class="search-input">
+  <a href="Donor.html" class="signup-icon" title="Sign Up">
+    <img src="header-avatar_1.png" alt="Sign In" class="signin-image">
+  </a>
+</div>
+  </nav>
+  </header>
+<div class="donor-card-section">
+  <div class="donor-left-panel">
+    <label class="donor-label" for="donor-mobile">Enter Mobile No. :</label>
+    <input class="donor-input" type="text" id="donor-mobile" placeholder="Enter Mobile No">
+    <button class="donor-otp-btn">Generate OTP</button>
+  </div>
+  <div class="donor-right-panel">
+    <strong class="donor-side-title">Register Now</strong>
+    <ul class="donor-feature-list">
+      <li>✔ View/Add Your Donations</li>
+      <li>✔ Update Your Profile</li>
+      <li>✔ Manage Your Account</li>
+    </ul>
+    <button class="donor-register-btn">Register Now</button>
+  </div>
+</div>
+
+  
+
+
+
+
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Looking for Blood</a></li>
+        <li><a href="#">Blood Availability</a></li>
+        <li><a href="#">Blood Bank Directory</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Want to Donate Blood</a></li>
+        <li><a href="#">Blood Donation Camps</a></li>
+        <li><a href="#">Donor Login</a></li>
+        <li><a href="#">About Blood Donation</a></li>
+        <li><a href="#">Register VBD Camp</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Other Links</h4>
+      <ul>
+        <li><a href="#">Blood Bank Login</a></li>
+        <li><a href="#">Add your Blood Bank</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact-info">
+      <h4>Contact Info</h4>
+      <ul>
+        <li><span class="icon">&#128205;</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</li>
+        <li><span class="icon">&#128222;</span> +91-869-011-0011</li>
+        <li><span class="icon">&#9993;</span> bookingorgans@gmail.com</li>
+      </ul>
+      <div class="footer-social">
+        <span class="icon">&#128247;</span>
+        <span class="icon">&#127968;</span>
+        <span class="icon">&#128241;</span>
+        <span class="icon">&#128100;</span>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <div class="footer-bottom">
+    <p>© 2008–2025 Organs booking service. All Rights Reserved</p>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

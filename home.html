@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation</title>
+  <link rel="stylesheet" href="organ.css">
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #c00;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+.logo img {
+  height: 40px;
+  width: auto;
+  margin-top: 5px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+nav ul li {
+  margin: 0 15px;
+}
+nav ul li.active a,
+nav ul li a:hover {
+  color: #ffd700;
+}
+nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+}
+.search-bar {
+  margin-left: auto;
+}
+.search-bar input {
+  border: none;
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, #fff, #eee);
+  position: relative;
+  min-height: 220px;
+  padding: 25px 50px;
+}
+.hero-img {
+  width: 350px;
+  height: 400px;
+  margin-right: 40px;
+}
+.hero-content {
+  max-width: 480px;
+  background: #dedddd;
+}
+.hero-content h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 0 10px;
+  color: #1b1b1b;
+}
+.hero-content p {
+  color: #0c0c0c;
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+.donate-btn {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.donate-btn:hover {
+  background: #c62828;
+}
+.hero-img{
+  width: 1100px;
+  height: 300px;
+  border-radius: 1px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.services {
+  text-align: center;
+  padding: 30px 0 15px 0;
+}
+
+.services h2 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 28px;
+}
+
+.services-grid {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 23px;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 2px 10px rgba(30,30,30,0.13);
+  width: 240px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s;
+}
+
+.service-card:hover {
+  box-shadow: 0 4px 16px rgba(50,50,50,0.18);
+}
+
+.service-icon {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 14px;
+}
+
+.service-card p {
+  font-size: 1rem;
+  color: #222;
+  margin: 0;
+}
+
+.service-note p {
+  font-size: 1.2rem;
+  color: #232323;
+  font-weight: 500;
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 40px;
+  letter-spacing: 0.01em;
+}
+.info-section {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0 0 18px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.info-text {
+  background: #d32f2f;
+  color: #fff;
+  padding: 32px 26px 22px 32px;
+  width: 65%;
+  border-radius: 6px 0 0 6px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.info-text h3 {
+  margin-top: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.info-text p {
+  margin-bottom: 6px;
+  font-size: 1.2rem;
+}
+
+.info-links {
+  margin-top: 18px;
+}
+
+.info-links b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.2rem;
+}
+
+.info-links p {
+  margin: 2px 0;
+  font-size: 1.2rem;
+  color: #ffcdd2;
+}
+
+.info-image {
+  width: 52%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 0 6px 6px 0;
+  overflow: hidden;
+}
+
+.info-image img {
+  width: 98%;
+  height: 440px;
+  border-radius: 0 6px 6px 0;
+  object-fit: cover;
+}
+.organ-section {
+  text-align: center;
+  background: #fff;
+  padding: 32px 0 22px 0;
+}
+
+.organ-section h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.65rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+.organ-desc {
+  color: #494949;
+  font-size: 1.09rem;
+  margin-bottom: 34px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.4;
+}
+
+.organ-grid {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 14px;
+  align-items: flex-start;
+}
+
+.organ-card {
+  background: #fff;
+  border: 2px solid #dadada;
+  border-radius: 7px;
+  width: 286px;
+  min-height: 310px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 10px rgba(30,30,30,0.10);
+  padding: 42px 18px 20px 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.organ-icon {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76px;
+  height: 76px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  box-shadow: 0 2px 9px rgba(120,120,120,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.organ-icon img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.organ-card h3 {
+  margin-top: 52px;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #141212;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.organ-card p {
+  font-size: 1rem;
+  color: #120f0f;
+  text-align: center;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <img src="Screenshot (108).png" alt="Logo" />
+      </div>
+      <nav>
+        <ul>
+          <li class="active"><a href="home.html">Home</a></li>
+          <li><a href="Aboutus.html">About Us</a></li>
+          <li><a href="Looking-blood.html">Looking For Blood</a></li>
+          <li><a href="Donor-profile.html">Organ Donation</a></li>
+          <li><a href="Contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+      <input type="text" placeholder="Search" class="search-input">
+  <a href="Donor.html" class="signup-icon" title="Sign Up">
+    <img src="header-avatar_1.png" alt="Sign In" class="signin-image">
+  </a>
+</div>
+  </nav>
+  </header>
+     
+  <section class="hero">
+    <img src="blood bg.jpg" alt="Hero Banner" class="hero-img"/>
+    <div class="hero-content">
+      <h2>Donate Blood Save Lives</h2>
+      <p>Make A Life Changing Impact: Donate Blood, Save Lives<br />
+        Together, We Can Heal Communities.</p>
+      <button class="donate-btn">BECOME A DONER</button>
+    </div>
+  </section>
+
+  <section class="services">
+  <h2>Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="glass.png" alt="Blood Availability Search" class="service-icon" />
+      <p>Blood Availability Search</p>
+    </div>
+    <div class="service-card">
+      <img src="bank.png" alt="Blood Bank Directory" class="service-icon" />
+      <p>Blood Bank Directory</p>
+    </div>
+    <div class="service-card">
+      <img src="syringe.png" alt="Blood Donation Camp" class="service-icon" />
+      <p>Blood Donation Camp</p>
+    </div>
+    <div class="service-card">
+      <img src="computer.png" alt="Register Blood Donate" class="service-icon" />
+      <p>Register Blood Donate</p>
+    </div>
+  </div>
+  <div class="service-note">
+    <p>
+      The Need For Blood Is Constant, And Because There's No Substitute For Blood,
+      New Zealand Relies On The Generosity Of Everyday Heroes Like You To Make Sure
+      There's Enough Available For Those Who Need It.
+    </p>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="info-text">
+    <h3>What's In Your Blood?</h3>
+    <p>
+      Blood is made up of four main components: Red blood cells, white blood cells, platelets, and
+      the protein-rich liquid that suspends them all, plasma.<br><br>
+      It's rare for a patient to require all of the blood components at one time, so a blood
+      donation is usually separated into three parts for transfusion – red blood cells, platelets,
+      and plasma. This means patients can be transfused with only what they need, and your single
+      blood donation can help save more than one patient.<br><br>
+      Because there's no substitute for these lifesaving components, patients around the country
+      rely on blood donors to help save their lives.
+    </p>
+    <div class="info-links">
+      <b>Learn More</b>
+      <p>What are donations used for?</p>
+      <p>Find out what happens to your blood after you donate</p>
+    </div>
+  </div>
+  <div class="info-image">
+    <img src="blood donate.jpg" alt="Blood donation scene"/>
+  </div>
+</section>
+
+<section class="organ-section">
+  <h2>ORGAN AND TISSUE DONATION</h2>
+  <p class="organ-desc">
+    Organ donation is a process to implant of an organ from a living being or a cadaver to an another living being to replace the lost function of one's organs.
+  </p>
+  <div class="organ-grid">
+    <div class="organ-card">
+      <div class="organ-icon">
+        <img src="2.png" alt="Organ Tissue Icon"/>
+      </div>
+      <h3>WHAT IS ORGAN AND TISSUE DONATION?</h3>
+      <p>
+        Organ donation means that a person during his life time pledges that after his/her death, organs from his/her body can...
+      </p>
+    </div>
+    <div class="organ-card">
+      <div class="organ-icon">
+        <img src="1.png" alt="Transplantation Icon"/>
+      </div>
+      <h3>WHAT IS TRANSPLANTATION?</h3>
+      <p>
+        Transplantation of human cells, tissues or organs saves many lives and restores essential functions where no alternatives...
+      </p>
+    </div>
+    <div class="organ-card">
+      <div class="organ-icon">
+        <img src="3.png" alt="Who Can Donate Icon"/>
+      </div>
+      <h3>WHO CAN DONATE?</h3>
+      <p>
+        Any person not less than 18 years of age, who voluntarily authorizes the removal of any of his organ and/or tissue..
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Looking for Blood</a></li>
+        <li><a href="#">Blood Availability</a></li>
+        <li><a href="#">Blood Bank Directory</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Want to Donate Blood</a></li>
+        <li><a href="#">Blood Donation Camps</a></li>
+        <li><a href="#">Donor Login</a></li>
+        <li><a href="#">About Blood Donation</a></li>
+        <li><a href="#">Register VBD Camp</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Other Links</h4>
+      <ul>
+        <li><a href="#">Blood Bank Login</a></li>
+        <li><a href="#">Add your Blood Bank</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact-info">
+      <h4>Contact Info</h4>
+      <ul>
+        <li><span class="icon">&#128205;</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</li>
+        <li><span class="icon">&#128222;</span> +91-869-011-0011</li>
+        <li><span class="icon">&#9993;</span> bookingorgans@gmail.com</li>
+      </ul>
+      <div class="footer-social">
+        <span class="icon">&#128247;</span>
+        <span class="icon">&#127968;</span>
+        <span class="icon">&#128241;</span>
+        <span class="icon">&#128100;</span>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <div class="footer-bottom">
+    <p>© 2008–2025 Organs booking service. All Rights Reserved</p>
+  </div>
+</footer>
+
+</body>
+</html>
